@@ -1,0 +1,13 @@
+{
+  // Static assets only: no Worker script, bindings, variables or secrets.
+  "name": "ai-projects",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  // Unapproved versions must not get their own public URL.
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // Detail pages such as /works/unwritten are routed in the browser.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "@fontsource-variable/host-grotesk";
+
+/* Colour roles. This site has one dark theme. */
+@theme {
+  --font-sans: "Host Grotesk Variable", system-ui, sans-serif;
+  --color-background: #101010;
+  --color-surface: #1a1a1a;
+  --color-foreground: #f0f0ee;
+  --color-soft: #cfcfcb;
+  --color-muted: #a0a09c;
+  --color-border: #2e2e2e;
+  --color-primary: #d5ff3f;
+  --color-primary-foreground: #101010;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}
