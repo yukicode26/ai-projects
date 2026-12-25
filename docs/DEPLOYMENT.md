@@ -1,6 +1,6 @@
 # Cloudflare Workers deployment
 
-Configuration for hosting the site as static assets on Cloudflare Workers.
+The site is live at https://ai-projects.yukicode26.workers.dev, hosted as static assets on Cloudflare Workers. See the [production record](PRODUCTION-RECORD.md) for the live checks.
 
 ## Configuration
 
@@ -10,7 +10,7 @@ Configuration for hosting the site as static assets on Cloudflare Workers.
 | Setting | Value |
 | --- | --- |
 | Worker name | `ai-projects` |
-| Expected address | `https://ai-projects.yukicode26.workers.dev` |
+| Address | `https://ai-projects.yukicode26.workers.dev` |
 | Production branch | `main` |
 | Root directory | repository root (leave empty) |
 | Build command | `npm run build` |
@@ -19,7 +19,7 @@ Configuration for hosting the site as static assets on Cloudflare Workers.
 | Node | 24, from `.nvmrc` |
 | Variables and secrets | none |
 
-## Results, 25 December 2026
+## Results before deployment, 25 December 2026
 
 | Check | Result |
 | --- | --- |
@@ -44,9 +44,12 @@ To repeat the browser checks, run `npm run build`, then `npx wrangler@4.177.0 de
 - The site needs JavaScript.
 - Development tools have two moderate audit findings (`glob`, `minimatch`). They are not in production dependencies and were not updated.
 - GitHub Actions runs lint, type checks, both builds and the browser tests against Vite's preview server. The Workers headers and the Wrangler dry run are checked locally only.
-- Not tested: real phones, installed Safari, screen readers, and the live Cloudflare headers and HTTP-to-HTTPS redirect.
+- `http://` addresses are not redirected to HTTPS.
+- The shared `workers.dev` domain still accepts TLS 1.0 and 1.1.
+- The CSS file has two unused rules, because Tailwind also scans the documentation.
+- Not tested: physical phones and tablets, installed Safari, and screen readers.
 - Project screenshots are fixed images and do not update when a live site changes.
 
 ## After deploying
 
-Check the live address, the headers, a direct detail-page link and the HTTPS redirect.
+Check the live address, the headers and a direct detail-page link. Run `npm run verify -- https://ai-projects.yukicode26.workers.dev --live`, then update the production record.
