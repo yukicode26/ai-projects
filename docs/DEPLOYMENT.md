@@ -43,7 +43,7 @@ To repeat the browser checks, run `npm run build`, then `npx wrangler@4.177.0 de
 - Every page shares one description, and there is no social preview image or canonical address. Page titles are set in the browser, so some link previews show only the gallery title.
 - The site needs JavaScript.
 - Development tools have two moderate audit findings (`glob`, `minimatch`). They are not in production dependencies and were not updated.
-- There is no CI workflow. Checks are run locally.
+- GitHub Actions runs lint, type checks, both builds and the browser tests against Vite's preview server. The Workers headers and the Wrangler dry run are checked locally only.
 - Not tested: real phones, installed Safari, screen readers, and the live Cloudflare headers and HTTP-to-HTTPS redirect.
 - Project screenshots are fixed images and do not update when a live site changes.
 

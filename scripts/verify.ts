@@ -76,8 +76,8 @@ for (const engine of [chromium, firefox, webkit]) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   await page.goto(origin);
   await loadImages(page);
-  // Safari skips links on plain Tab by default.
-  const tab = engine === webkit ? 'Alt+Tab' : 'Tab';
+  // On macOS, Safari skips links on plain Tab by default.
+  const tab = engine === webkit && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
   await page.keyboard.press(tab);
   await page.keyboard.press(tab);
   assert.match(await page.evaluate(() => document.activeElement!.textContent!), /UNWRITTEN project details/);
